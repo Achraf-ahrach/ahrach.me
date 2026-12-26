@@ -34,10 +34,10 @@ export default function HomePage() {
               database to the screen.
             </p>
             <div className="actions">
-              <a className="button light" href="#work">
+              <a className="button" href="#work">
                 See my work
               </a>
-              <a className="button ghost" href={site.cv} download>
+              <a className="button quiet" href={site.cv} download>
                 Download CV
               </a>
             </div>
@@ -45,11 +45,11 @@ export default function HomePage() {
           <div className="figure">
             <Image
               className="portrait"
-              src="/images/portrait.webp"
-              alt="Achraf Ahrach, arms crossed, in glasses and a white shirt"
-              width={738}
-              height={662}
-              sizes="(max-width: 800px) 92vw, 640px"
+              src="/images/achraf-photo.webp"
+              alt="Achraf Ahrach, arms crossed, in front of an orange campus building and a giant chess set"
+              width={960}
+              height={1200}
+              sizes="(max-width: 800px) 92vw, 500px"
               preload
             />
           </div>
@@ -71,16 +71,15 @@ export default function HomePage() {
               On Android and the web, in English, French and Arabic. The iOS app is coming soon.
             </p>
             <div className="actions">
-              <Link className="button light" href="/work/yobarber">
+              <Link className="button" href="/work/yobarber">
                 Read the case study
               </Link>
-              <a className="button ghost" href="https://yobarber.app">
+              <a className="button quiet" href="https://yobarber.app">
                 Visit yobarber.app
               </a>
             </div>
           </div>
           <div className="phones">
-            <span className="pole" aria-hidden="true" />
             <Image
               src="/images/work/yobarber-phones.webp"
               alt="Three YoBarber screens: sign in, the barber's daily queue, and analytics"

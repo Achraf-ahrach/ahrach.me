@@ -9,7 +9,7 @@ npm run dev
 
 - `lib/site.ts`: name, contact details, links and navigation
 - `lib/content.ts`: projects, experience, skills and case studies
-- `components/HeroBackdrop.tsx`: the moving lines behind the portrait
+- `components/HeroBackdrop.tsx`: the moving lines behind the photo
 - `components/Reveal.tsx`: fades in anything marked `data-reveal` on scroll
 - `app/globals.css`: colours for day and night, and all styles
 
