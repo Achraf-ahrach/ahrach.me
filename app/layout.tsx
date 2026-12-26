@@ -1,57 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Alexandria, Onest } from "next/font/google";
 import Script from "next/script";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
+const display = Alexandria({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Onest({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+const title = `${site.name}, ${site.role.toLowerCase()}`;
+
 export const metadata: Metadata = {
-  title: {
-    default: "Achraf Ahrach — Software Developer",
-    template: "%s | Achraf Ahrach",
-  },
-  description:
-    "Portfolio of Achraf Ahrach — Software Developer specializing in full-stack web development, React, Next.js, Node.js, and more.",
-  icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
-  },
-  openGraph: {
-    title: "Achraf Ahrach — Software Developer",
-    description:
-      "Portfolio of Achraf Ahrach — Software Developer specializing in full-stack web development.",
-    url: "https://ahrach.me",
-    siteName: "Achraf Ahrach",
-    locale: "en_US",
-    type: "website",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: { siteName: site.name, locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#bfe3f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1830" },
+  ],
+};
+
+// Runs before first paint so a saved choice never flashes the other theme.
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="day"||t==="night"?t:matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-theme="day"
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Font Awesome */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
-        />
-        {/* Google Analytics */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-2XCN9LE9JP"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-2XCN9LE9JP');
-          `}
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2XCN9LE9JP');`}
         </Script>
-      </head>
-      <body suppressHydrationWarning>{children}</body>
+      </body>
     </html>
   );
 }
