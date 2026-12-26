@@ -22,16 +22,6 @@ export const projects: Project[] = [
     link: { label: "Visit the site", href: "https://www.spindustrielles.ma/" },
   },
   {
-    title: "CleMoPi",
-    summary:
-      "A kick-scooter rental platform: an analytics dashboard for the operator and a phone app for riders.",
-    image: "/images/work/clemopi.webp",
-    width: 1024,
-    height: 645,
-    alt: "CleMoPi analytics dashboard on a laptop beside the rider app on a phone",
-    link: { label: "Visit the site", href: "https://clemopi.vercel.app/" },
-  },
-  {
     title: "Hyperflix",
     summary: "A streaming platform for movies and TV shows.",
     image: "/images/work/hyperflix.webp",
@@ -61,7 +51,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const systems: { title: string; summary: string; stack: string; href?: string }[] = [
+export const systems: { title: string; summary: string; stack?: string; href?: string }[] = [
   {
     title: "Lightweight Nginx",
     summary: "An HTTP/1.1 web server written from the RFCs, with Nginx-style configuration.",
@@ -85,6 +75,11 @@ export const systems: { title: string; summary: string; stack: string; href?: st
     stack: "JavaScript",
     href: "https://github.com/Achraf-ahrach/red-tetris",
   },
+  {
+    title: "CleMoPi",
+    summary: "A smart agriculture monitoring platform.",
+    href: "https://clemopi.vercel.app/",
+  },
 ];
 
 export const experience = [
@@ -92,7 +87,7 @@ export const experience = [
     period: "2026",
     title: "YoBarber",
     role: "Building the product",
-    text: "A live queue and booking platform for barbershops, on Android, iOS and the web.",
+    text: "A live queue and booking platform for barbershops, on Android and the web. The iOS app is coming soon.",
   },
   {
     period: "Sep 2024 – Nov 2025",
@@ -149,10 +144,10 @@ export const caseStudies: CaseStudy[] = [
     title: "YoBarber",
     lead: "Clients see their place in the barbershop queue from their phone, and walk in when it is their turn.",
     description:
-      "How YoBarber replaces the barbershop waiting line with a live queue and booking platform for Android, iOS and the web.",
+      "How YoBarber replaces the barbershop waiting line with a live queue and booking platform for Android and the web, with iOS coming soon.",
     facts: [
       { label: "Year", value: "2026" },
-      { label: "Platforms", value: "Android, iOS, web" },
+      { label: "Platforms", value: "Android and web, iOS coming soon" },
       { label: "Web stack", value: "Next.js, TypeScript, Supabase, React Query" },
       { label: "Languages", value: "English, French, Arabic" },
     ],

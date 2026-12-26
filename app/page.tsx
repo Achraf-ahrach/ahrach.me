@@ -11,7 +11,7 @@ const jsonLd = {
   jobTitle: site.role,
   url: site.url,
   email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Ben Guerir", addressCountry: "MA" },
+  address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
   sameAs: [site.github, site.linkedin],
   knowsAbout: skills.flatMap((group) => group.items),
 };
@@ -31,7 +31,7 @@ export default function HomePage() {
           <div className="intro">
             <h1>{site.name}</h1>
             <p className="lead">
-              Full-stack developer in Ben Guerir, Morocco. I build web and mobile products, from the
+              Full-stack developer in Paris, France. I build web and mobile products, from the
               database to the screen.
             </p>
             <div className="actions">
@@ -67,7 +67,7 @@ export default function HomePage() {
               A live queue and booking platform for barbershops. Clients follow their place in line
               from their phone, and barbers run the whole day from one screen.
             </p>
-            <p>Android, iOS and web, in English, French and Arabic.</p>
+            <p>On Android and the web, in English, French and Arabic. The iOS app is coming soon.</p>
             <div className="actions">
               <Link className="button light" href="/work/yobarber">
                 Read the case study
@@ -145,13 +145,13 @@ export default function HomePage() {
             ))}
           </ul>
 
-          <h2>Closer to the machine</h2>
+          <h2>Also built</h2>
           <ul className="systems">
             {systems.map((item) => (
               <li key={item.title}>
                 <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
                 <p>{item.summary}</p>
-                <p className="stack">{item.stack}</p>
+                {item.stack && <p className="stack">{item.stack}</p>}
               </li>
             ))}
           </ul>
