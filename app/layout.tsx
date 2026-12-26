@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Alexandria, Onest } from "next/font/google";
 import Script from "next/script";
 import Header from "@/components/Header";
+import CursorTrail from "@/components/CursorTrail";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
+        <CursorTrail />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-2XCN9LE9JP"
           strategy="afterInteractive"
