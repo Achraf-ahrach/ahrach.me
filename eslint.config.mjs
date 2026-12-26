@@ -1,5 +1,6 @@
-export default [
-  {
-    ignores: [".next/*", "node_modules/*", "public/*"],
-  },
-];
+import next from "eslint-config-next/core-web-vitals";
+import typescript from "eslint-config-next/typescript";
+
+const config = [{ ignores: [".next/**", "node_modules/**", "public/**"] }, ...next, ...typescript];
+
+export default config;
