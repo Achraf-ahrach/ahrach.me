@@ -45,10 +45,10 @@ export default function HomePage() {
           </div>
           <Image
             className="portrait"
-            src="/images/achraf.webp"
+            src="/images/portrait.webp"
             alt="Achraf Ahrach, arms crossed, in glasses and a white shirt"
-            width={770}
-            height={756}
+            width={738}
+            height={662}
             sizes="(max-width: 800px) 92vw, 640px"
             preload
           />

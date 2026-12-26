@@ -27,9 +27,9 @@ export default async function OpenGraphImage() {
         <img
           src={`data:image/png;base64,${portrait}`}
           alt=""
-          width={560}
-          height={550}
-          style={{ position: "absolute", right: 60, bottom: 0 }}
+          width={590}
+          height={529}
+          style={{ position: "absolute", right: 40, bottom: 0 }}
         />
       </div>
     ),
