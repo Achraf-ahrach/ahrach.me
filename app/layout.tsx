@@ -3,6 +3,7 @@ import { Alexandria, Onest } from "next/font/google";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -20,10 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#bfe3f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1830" },
-  ],
+  themeColor: "#0b1020",
 };
 
 // Runs before first paint so a saved choice never flashes the other theme.
@@ -48,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Reveal />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-2XCN9LE9JP"
           strategy="afterInteractive"

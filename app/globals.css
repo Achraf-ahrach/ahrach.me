@@ -1,48 +1,30 @@
-/* Colours come from the portrait: orange campus wall, sky, pink paving. Night is the same place after dark. */
+/* Deep ink frames the page in both themes. Blue is the one accent. */
 :root {
   color-scheme: light;
   --page: #ffffff;
-  --ink: #22130b;
-  --muted: #69564b;
-  --line: #ecdcd1;
-  --sky: #bfe3f8;
-  --wall: #f28322;
-  --wall-shade: #dd6c12;
-  --wall-deep: #b9500c;
-  --wall-light: #ffa04a;
-  --floor: #e3c4ae;
-  --floor-line: #cda78e;
-  --pane: #bfe3f8;
-  --glass: #45312c;
-  --lit: var(--glass);
-  --mullion: #8c5a3f;
-  --link: #a8430a;
-  --button: #22130b;
+  --band: #f1f4fa;
+  --ink: #10162a;
+  --muted: #566079;
+  --line: #dde2ee;
+  --deep: #0b1020;
+  --link: #1f4fd8;
+  --button: #10162a;
   --on-button: #ffffff;
   --blue: #1b5fdc;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --display: var(--font-display), "Trebuchet MS", sans-serif;
   --text: var(--font-body), system-ui, sans-serif;
 }
 :root[data-theme="night"] {
   color-scheme: dark;
-  --page: #1a1420;
-  --ink: #fbeee4;
-  --muted: #c3afa9;
-  --line: #40323f;
-  --sky: #1c1830;
-  --wall: #8c3c14;
-  --wall-shade: #742e0d;
-  --wall-deep: #4d1d0a;
-  --wall-light: #ab5224;
-  --floor: #46323b;
-  --floor-line: #5c444c;
-  --pane: #1c1830;
-  --glass: #2a1a20;
-  --lit: #ffcf7d;
-  --mullion: #5a2a17;
-  --link: #ffa866;
-  --button: #fbeee4;
-  --on-button: #22130b;
+  --page: #10162a;
+  --band: #161e36;
+  --ink: #eef1f9;
+  --muted: #a5afc8;
+  --line: #2a3452;
+  --link: #8fb0ff;
+  --button: #eef1f9;
+  --on-button: #10162a;
   --blue: #17479f;
 }
 
@@ -167,7 +149,7 @@ a {
 .button.light {
   background: #fff;
   border-color: #fff;
-  color: #22130b;
+  color: #10162a;
 }
 .button.ghost {
   background: transparent;
@@ -180,7 +162,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--sky);
+  background: var(--deep);
+  color: #fff;
 }
 .header .wrap {
   display: flex;
@@ -205,8 +188,21 @@ a {
   font-weight: 500;
   text-decoration: none;
 }
-.header nav a:hover {
-  text-decoration: underline;
+.header nav a {
+  position: relative;
+}
+.header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 6px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.header nav a:hover::after {
+  transform: scaleX(1);
 }
 .toggle {
   display: grid;
@@ -233,112 +229,79 @@ a {
   display: inline;
 }
 
-/* The building */
-.wall {
-  fill: var(--wall);
-}
-.wall-shade {
-  fill: var(--wall-shade);
-}
-.wall-deep {
-  fill: var(--wall-deep);
-}
-.pane {
-  fill: var(--pane);
-}
-.glass {
-  fill: var(--glass);
-}
-.glass.lit {
-  fill: var(--lit);
-}
-[data-theme="night"] .pane.lit {
-  fill: var(--lit);
-}
-.mullion {
-  fill: var(--mullion);
-}
-.slots,
-.arcade {
-  display: block;
-  width: 100%;
-}
-.slots {
-  height: 150px;
-}
-.arcade {
-  height: 170px;
-}
-.chess {
-  display: block;
-  height: 106px;
-  width: auto;
-}
-.chess.white {
-  fill: #fdf6f0;
-  stroke: #b08a72;
-  stroke-width: 1.5;
-}
-.chess.black {
-  fill: #241a1c;
-  stroke: #c79a80;
-  stroke-width: 1.5;
-}
-
 /* Hero */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--sky);
+  background: var(--deep);
+  color: #fff;
 }
-.building {
+.backdrop {
   position: absolute;
-  inset: 24px 0 92px;
+  inset: 0;
   z-index: -1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--wall);
-  border-top: 10px solid var(--wall-light);
+  width: 100%;
+  height: 100%;
+  fill: none;
 }
-.floor {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: -1;
-  height: 92px;
-  background: repeating-linear-gradient(var(--floor) 0 21px, var(--floor-line) 21px 23px);
+.track {
+  stroke: #243156;
+  stroke-width: 1.5;
+}
+.pulse {
+  stroke: #6f9bff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 100;
+  stroke-dashoffset: 8;
 }
 .hero .wrap {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  min-height: clamp(660px, 100svh - 68px, 860px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: clamp(560px, 100svh - 68px, 800px);
 }
 .intro {
-  padding: 206px 0 290px;
-  max-width: 620px;
+  padding-block: 48px;
 }
 .intro .lead {
-  margin-top: 22px;
-  max-width: 32ch;
+  margin-top: 24px;
+  max-width: 34ch;
+  color: #cdd6ec;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  font-weight: 500;
+}
+.figure {
+  position: relative;
+  align-self: end;
+  isolation: isolate;
+}
+/* The disc keeps dark hair and a white shirt readable against the ink. */
+.figure::before,
+.figure::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  border-radius: 50%;
+  translate: -50% 0;
+}
+.figure::before {
+  bottom: -14%;
+  width: 92%;
+  aspect-ratio: 1;
+  background: linear-gradient(160deg, #4b7dff, #1c3fb8);
+}
+.figure::after {
+  bottom: -21%;
+  width: 108%;
+  aspect-ratio: 1;
+  border: 1.5px solid #3a5bb8;
+  border-top-color: #a9c2ff;
 }
 .portrait {
-  align-self: end;
-  justify-self: end;
-  width: min(118%, 680px);
-  max-width: none;
-  max-height: 700px;
-  object-fit: contain;
-  object-position: right bottom;
-}
-.hero .chess {
-  position: absolute;
-  left: 0;
-  bottom: 26px;
-  height: 128px;
+  width: 100%;
 }
 
 /* YoBarber */
@@ -370,11 +333,17 @@ a {
   align-items: center;
   padding-block: 48px;
 }
-/* A barber's pole, running the full height behind the phones. */
-.phones::before {
-  content: "";
+/* A barber's pole, running the full height behind the phones. It is taller than the
+   window it shows through, so it can turn by sliding one stripe cycle. */
+.pole {
   position: absolute;
   inset: 0 24%;
+  overflow: hidden;
+}
+.pole::before {
+  content: "";
+  position: absolute;
+  inset: -208px 0 0;
   background: repeating-linear-gradient(
     -32deg,
     #fff 0 43px,
@@ -485,7 +454,7 @@ a:hover > .shot img {
 /* Experience */
 .experience {
   padding-block: clamp(64px, 8vw, 112px);
-  background: var(--wall);
+  background: var(--band);
 }
 .experience ol {
   margin-top: 36px;
@@ -495,9 +464,10 @@ a:hover > .shot img {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
   gap: 8px 32px;
   padding-block: 26px;
-  border-top: 2px solid var(--wall-deep);
+  border-top: 1px solid var(--line);
 }
 .period {
+  color: var(--link);
   font: 600 1.15rem/1.4 var(--display);
 }
 
@@ -524,7 +494,7 @@ a:hover > .shot img {
 /* Contact */
 .contact {
   padding-block: clamp(64px, 8vw, 112px);
-  background: var(--sky);
+  background: var(--band);
 }
 .contact .wrap {
   display: grid;
@@ -578,41 +548,31 @@ form .button {
 
 /* Footer */
 .footer {
-  background: var(--wall);
-  border-top: 10px solid var(--wall-light);
-  padding-top: 28px;
+  background: var(--deep);
+  color: #fff;
 }
-.plaza {
-  background: var(--floor);
-}
-.plaza .wrap {
+.footer .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px 28px;
-  padding-block: 0 22px;
+  padding-block: 32px;
 }
-.plaza .chess {
-  margin-top: -40px;
-}
-.plaza ul {
+.footer ul {
   display: flex;
   gap: 4px;
-  margin-left: auto;
+  margin-inline: -10px;
 }
-.plaza ul a {
+.footer ul a {
   display: block;
   padding: 10px;
 }
 
 /* Case studies */
 .case header {
-  background: var(--wall);
-}
-.um6p-corelab-case .button.light {
-  background: var(--button);
-  border-color: var(--button);
-  color: var(--on-button);
+  background: var(--deep);
+  color: #fff;
 }
 .case h1 {
   font-size: clamp(2.5rem, 6vw, 4.6rem);
@@ -635,7 +595,7 @@ form .button {
 .stacked img + img {
   justify-self: end;
   margin-top: 24%;
-  box-shadow: -10px 10px 0 var(--wall-deep);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
 }
 .facts {
   display: grid;
@@ -674,7 +634,7 @@ form .button {
 
 /* Thank you, 404 */
 .notice {
-  background: var(--sky);
+  background: var(--band);
   padding-block: clamp(72px, 12vw, 160px);
 }
 .notice h1 {
@@ -704,27 +664,19 @@ form .button {
   .case section {
     grid-template-columns: minmax(0, 1fr);
   }
-  .slots {
-    height: 128px;
-  }
-  .building {
-    bottom: 56px;
-  }
-  .floor {
-    height: 56px;
-  }
   .hero .wrap {
     min-height: 0;
+    gap: 0;
   }
   .intro {
-    padding: 180px 0 24px;
+    padding-block: 56px 32px;
   }
-  .portrait {
-    justify-self: center;
+  .figure {
     width: min(100%, 460px);
+    margin-inline: auto;
   }
-  .hero .chess {
-    display: none;
+  .header nav a::after {
+    inset-inline: 8px;
   }
   .yobarber .wrap,
   .case header .wrap {
@@ -758,32 +710,97 @@ form .button {
   form {
     grid-template-columns: minmax(0, 1fr);
   }
-  .plaza ul {
-    margin-left: -10px;
-  }
 }
 
+/* Motion. Everything here is off when the visitor asks for less of it. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-  .building,
-  .floor,
-  .hero,
-  .header,
-  .contact,
+  body,
   .experience,
-  .footer,
-  .plaza,
-  body {
-    transition: background-color 0.5s, color 0.5s;
+  .contact {
+    transition: background-color 0.4s, color 0.4s;
+  }
+
+  .intro > * {
+    animation: rise 0.8s var(--ease) backwards;
+  }
+  .intro > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .intro > :nth-child(3) {
+    animation-delay: 0.24s;
   }
   .portrait {
-    animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: rise 0.9s var(--ease) backwards 0.1s;
   }
-  @keyframes arrive {
-    from {
-      transform: translateY(48px);
-    }
+  .figure::before {
+    animation: grow 1s var(--ease) backwards;
+  }
+  .figure::after {
+    animation:
+      grow 1.2s var(--ease) backwards,
+      spin 24s linear infinite;
+  }
+  .pulse {
+    animation: flow 9s linear infinite;
+  }
+  .phones img {
+    animation: float 7s ease-in-out infinite;
+  }
+  .pole::before {
+    animation: turn 14s linear infinite;
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 0.7s var(--ease),
+      translate 0.7s var(--ease);
+  }
+  .waiting {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  .projects li:nth-child(even),
+  .groups > :nth-child(2),
+  .contact form {
+    transition-delay: 0.1s;
+  }
+  .groups > :nth-child(3) {
+    transition-delay: 0.2s;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes grow {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+/* One cycle of 176px stripes, measured straight down: 176 / cos(32deg). */
+@keyframes turn {
+  to {
+    transform: translateY(207.53px);
   }
 }
