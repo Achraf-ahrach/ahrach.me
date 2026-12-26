@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arcade, Chess, Slots } from "@/components/Building";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { experience, projects, skills, systems } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -19,14 +19,13 @@ const jsonLd = {
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <section className="hero">
-        <div className="building" aria-hidden="true">
-          <Slots />
-          <Arcade id="arcade-hero" />
-        </div>
-        <div className="floor" aria-hidden="true" />
+        <HeroBackdrop />
         <div className="wrap">
           <div className="intro">
             <h1>{site.name}</h1>
@@ -35,30 +34,31 @@ export default function HomePage() {
               database to the screen.
             </p>
             <div className="actions">
-              <a className="button" href="#work">
+              <a className="button light" href="#work">
                 See my work
               </a>
-              <a className="button quiet" href={site.cv} download>
+              <a className="button ghost" href={site.cv} download>
                 Download CV
               </a>
             </div>
           </div>
-          <Image
-            className="portrait"
-            src="/images/portrait.webp"
-            alt="Achraf Ahrach, arms crossed, in glasses and a white shirt"
-            width={738}
-            height={662}
-            sizes="(max-width: 800px) 92vw, 640px"
-            preload
-          />
-          <Chess side="white" pieces={["pawn", "pawn", "king", "rook"]} />
+          <div className="figure">
+            <Image
+              className="portrait"
+              src="/images/portrait.webp"
+              alt="Achraf Ahrach, arms crossed, in glasses and a white shirt"
+              width={738}
+              height={662}
+              sizes="(max-width: 800px) 92vw, 640px"
+              preload
+            />
+          </div>
         </div>
       </section>
 
       <section className="yobarber" id="work">
         <div className="wrap">
-          <div>
+          <div data-reveal>
             <h2>
               <Image src="/images/work/yobarber-icon.webp" alt="" width={72} height={72} />
               YoBarber
@@ -67,7 +67,9 @@ export default function HomePage() {
               A live queue and booking platform for barbershops. Clients follow their place in line
               from their phone, and barbers run the whole day from one screen.
             </p>
-            <p>On Android and the web, in English, French and Arabic. The iOS app is coming soon.</p>
+            <p>
+              On Android and the web, in English, French and Arabic. The iOS app is coming soon.
+            </p>
             <div className="actions">
               <Link className="button light" href="/work/yobarber">
                 Read the case study
@@ -78,6 +80,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="phones">
+            <span className="pole" aria-hidden="true" />
             <Image
               src="/images/work/yobarber-phones.webp"
               alt="Three YoBarber screens: sign in, the barber's daily queue, and analytics"
@@ -91,7 +94,13 @@ export default function HomePage() {
 
       <section className="lab">
         <div className="wrap">
-          <Link href="/work/um6p-corelab" className="shot" tabIndex={-1} aria-hidden="true">
+          <Link
+            href="/work/um6p-corelab"
+            className="shot"
+            data-reveal
+            tabIndex={-1}
+            aria-hidden="true"
+          >
             <Image
               src="/images/work/u-reserve.webp"
               alt=""
@@ -100,7 +109,7 @@ export default function HomePage() {
               sizes="(max-width: 800px) 92vw, 680px"
             />
           </Link>
-          <div>
+          <div data-reveal>
             <h2>Lab platforms at UM6P</h2>
             <p>
               Six months at CORELAB, working on the frontend and backend of the university&apos;s
@@ -126,7 +135,7 @@ export default function HomePage() {
           <h2>More projects</h2>
           <ul className="projects">
             {projects.map((project) => (
-              <li key={project.title}>
+              <li key={project.title} data-reveal>
                 <a href={project.link.href}>
                   <span className="shot">
                     <Image
@@ -148,7 +157,7 @@ export default function HomePage() {
           <h2>Also built</h2>
           <ul className="systems">
             {systems.map((item) => (
-              <li key={item.title}>
+              <li key={item.title} data-reveal>
                 <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
                 <p>{item.summary}</p>
                 {item.stack && <p className="stack">{item.stack}</p>}
@@ -163,7 +172,7 @@ export default function HomePage() {
           <h2>Experience</h2>
           <ol>
             {experience.map((item) => (
-              <li key={item.title}>
+              <li key={item.title} data-reveal>
                 <p className="period">{item.period}</p>
                 <div>
                   <h3>{item.title}</h3>
@@ -181,7 +190,7 @@ export default function HomePage() {
           <h2>What I work with</h2>
           <div className="groups">
             {skills.map((group) => (
-              <div key={group.title}>
+              <div key={group.title} data-reveal>
                 <h3>{group.title}</h3>
                 <p>{group.text}</p>
                 <ul>
@@ -197,7 +206,7 @@ export default function HomePage() {
 
       <section className="contact" id="contact">
         <div className="wrap">
-          <div>
+          <div data-reveal>
             <h2>Have a project in mind?</h2>
             <p className="lead">Tell me what you need to build. I will reply to you shortly.</p>
             <address>
@@ -206,7 +215,7 @@ export default function HomePage() {
               <span>{site.city}</span>
             </address>
           </div>
-          <form action={site.formAction} method="POST">
+          <form data-reveal action={site.formAction} method="POST">
             <label>
               Name
               <input type="text" name="name" autoComplete="name" required />

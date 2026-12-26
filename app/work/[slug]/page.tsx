@@ -46,6 +46,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </div>
           <div className={study.images.length > 1 ? "stacked" : "phones"}>
+            {study.slug === "yobarber" && <span className="pole" aria-hidden="true" />}
             {study.images.map((image) => (
               <Image key={image.src} {...image} alt={image.alt} sizes="(max-width: 800px) 92vw, 620px" preload />
             ))}
@@ -63,7 +64,7 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </dl>
         {study.sections.map((section) => (
-          <section key={section.title}>
+          <section key={section.title} data-reveal>
             <h2>{section.title}</h2>
             <div>
               {section.text && <p className="lead">{section.text}</p>}

@@ -11,18 +11,21 @@ export default async function OpenGraphImage() {
   const portrait = await readFile(join(process.cwd(), "public/images/achraf-og.png"), "base64");
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#f28322" }}>
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 60, background: "#bfe3f8" }} />
-        {[80, 124, 168, 380, 424, 468, 680, 724, 768, 980, 1024, 1068].map((left) => (
-          <div
-            key={left}
-            style={{ position: "absolute", top: 90, left, width: 22, height: 96, background: "#bfe3f8", borderLeft: "6px solid #b9500c" }}
-          />
-        ))}
-        <div style={{ position: "absolute", bottom: 0, left: 0, width: 1200, height: 70, background: "#e3c4ae" }} />
-        <div style={{ position: "absolute", left: 80, top: 250, display: "flex", flexDirection: "column", color: "#22130b" }}>
-          <div style={{ fontSize: 84, letterSpacing: -2 }}>{site.name}</div>
-          <div style={{ fontSize: 38, marginTop: 12 }}>{site.role}</div>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#0b1020" }}>
+        <div
+          style={{
+            position: "absolute",
+            right: 55,
+            top: 60,
+            width: 560,
+            height: 560,
+            borderRadius: 280,
+            background: "linear-gradient(160deg, #4b7dff, #1c3fb8)",
+          }}
+        />
+        <div style={{ position: "absolute", left: 80, top: 250, display: "flex", flexDirection: "column", color: "#ffffff" }}>
+          <div style={{ fontSize: 72, letterSpacing: -2 }}>{site.name}</div>
+          <div style={{ fontSize: 36, marginTop: 12 }}>{site.role}</div>
         </div>
         <img
           src={`data:image/png;base64,${portrait}`}

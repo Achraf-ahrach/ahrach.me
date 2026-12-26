@@ -8,8 +8,15 @@ export default function Header() {
       <div className="wrap">
         <Link href="/" className="brand" aria-label={`${site.name}, home`}>
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="4" className="wall" />
-            <path d="M7 8h4v16H7zM14 8h4v16h-4zM21 8h4v16h-4z" className="pane" />
+            <rect width="32" height="32" rx="7" fill="#2f62f5" />
+            <path
+              d="M9 23.5 16 8.5l7 15M12 18.5h8"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           <span>{site.name}</span>
         </Link>

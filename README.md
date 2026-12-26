@@ -9,7 +9,8 @@ npm run dev
 
 - `lib/site.ts`: name, contact details, links and navigation
 - `lib/content.ts`: projects, experience, skills and case studies
-- `components/Building.tsx`: the drawn building and chess set
+- `components/HeroBackdrop.tsx`: the moving lines behind the portrait
+- `components/Reveal.tsx`: fades in anything marked `data-reveal` on scroll
 - `app/globals.css`: colours for day and night, and all styles
 
 To add a case study, add an entry to `caseStudies` in `lib/content.ts`. The page and the sitemap entry are generated from it.
