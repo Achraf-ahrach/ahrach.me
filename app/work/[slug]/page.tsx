@@ -31,7 +31,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const next = caseStudies[(index + 1) % caseStudies.length];
 
   return (
-    <article className={`case ${study.slug}-case`}>
+    <article className="case">
       <header>
         <div className="wrap">
           <div>
@@ -39,14 +39,13 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="lead">{study.lead}</p>
             <div className="actions">
               {study.links.map((link, i) => (
-                <a key={link.href} className={i ? "button ghost" : "button light"} href={link.href}>
+                <a key={link.href} className={i ? "button quiet" : "button"} href={link.href}>
                   {link.label}
                 </a>
               ))}
             </div>
           </div>
           <div className={study.images.length > 1 ? "stacked" : "phones"}>
-            {study.slug === "yobarber" && <span className="pole" aria-hidden="true" />}
             {study.images.map((image) => (
               <Image key={image.src} {...image} alt={image.alt} sizes="(max-width: 800px) 92vw, 620px" preload />
             ))}

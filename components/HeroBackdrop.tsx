@@ -1,4 +1,4 @@
-/* Data moving from left to right: the lines gather behind the portrait, then fan out again. */
+/* Data moving from left to right: the lines gather behind the photo, then fan out again. */
 const LINES = [
   "M-40 90C360 90 520 330 1010 400S1500 190 1960 120",
   "M-40 210C340 210 560 360 1010 410S1520 300 1960 260",

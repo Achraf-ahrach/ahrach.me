@@ -8,7 +8,7 @@ export default function Header() {
       <div className="wrap">
         <Link href="/" className="brand" aria-label={`${site.name}, home`}>
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="7" fill="#2f62f5" />
+            <rect width="32" height="32" rx="7" className="mark" />
             <path
               d="M9 23.5 16 8.5l7 15M12 18.5h8"
               fill="none"
